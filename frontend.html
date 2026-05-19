@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXGEN | Custom PC Builder Pakistan</title>
+    <style>
+        :root {
+            --primary: #22c55e;
+            --secondary: #3b82f6;
+            --bg-dark: #020617;
+            --bg-card: #0f172a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --error: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+        .nav-links a { color: #94a3b8; text-decoration: none; margin-left: 2rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .cart-trigger { 
+            background: var(--primary); color: black; border: none; 
+            padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: bold; 
+        }
+
+        /* WELCOME HERO SECTION */
+        .welcome-hero {
+            padding: 100px 5% 60px;
+            text-align: center;
+            background: linear-gradient(to bottom, #0f172a 0%, #020617 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .welcome-hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            margin-bottom: 1.5rem; 
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .welcome-hero p { 
+            color: #94a3b8; 
+            font-size: 1.2rem; 
+            max-width: 800px; 
+            margin: 0 auto 2rem; 
+        }
+
+        /* GRID & CARDS */
+        .section-title { text-align: center; padding: 4rem 0 1rem; font-size: 2.5rem; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5% 4rem;
+        }
+        .build-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+        .build-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .build-card img { width: 100%; height: 250px; object-fit: cover; }
+        
+        .card-info { padding: 1.5rem; text-align: center; flex-grow: 1; }
+        .price { color: var(--primary); font-size: 1.5rem; font-weight: bold; margin: 10px 0; }
+
+        /* BUILDER SECTION */
+        .builder-box {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: var(--glass);
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        .step.active { background: rgba(34, 197, 94, 0.08); border-left: 5px solid var(--primary); }
+        select { background: #1e293b; color: white; padding: 10px; border-radius: 8px; width: 280px; border: 1px solid var(--border); }
+
+        /* REVIEWS & BIO */
+        .reviews-section { padding: 4rem 5%; background: #010409; }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .review-card { background: var(--bg-card); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); }
+        .stars { color: #facc15; margin-bottom: 10px; }
+
+        .about-us { padding: 6rem 10%; display: flex; align-items: center; gap: 4rem; flex-wrap: wrap; border-top: 1px solid var(--border); }
+        .about-us img { width: 100%; max-width: 500px; border-radius: 20px; }
+        .about-text { flex: 1; min-width: 300px; }
+
+        /* CART & UI */
+        .cart-drawer {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100%;
+            background: var(--bg-dark); z-index: 2000; transition: 0.5s;
+            padding: 2rem; border-left: 1px solid var(--border);
+        }
+        .cart-drawer.open { right: 0; }
+        .cart-item { padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+
+        .cta { background: var(--primary); color: black; border: none; padding: 1rem 2rem; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; }
+        .cta:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4); }
+        
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 3000; }
+        .checkout-container { background: var(--bg-card); width: 90%; max-width: 600px; border-radius: 24px; padding: 2.5rem; position: relative; }
+        
+        .social-links { margin-top: 20px; font-size: 1.2rem; }
+        .social-links a { color: #94a3b8; margin: 0 10px; text-decoration: none; transition: 0.3s; }
+        .social-links a:hover { color: var(--primary); }
+
+        .btn-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NEXGEN GAMING</div>
+        <div class="nav-links">
+            <a href="#builds">Systems</a>
+            <a href="#builder">Custom Builder</a>
+            <a href="#about">Our Story</a>
+            <button class="cart-trigger" onclick="toggleCart()">CART (<span id="cart-count">0</span>)</button>
+        </div>
+    </nav>
+
+    <header class="welcome-hero">
+        <h1>Welcome to the Future of Gaming</h1>
+        <p>Greetings, Pilot. NexGen Gaming is Pakistan's premier boutique for elite PC hardware. Explore our five signature pre-built legends below.</p>
+        <button class="cta" onclick="document.getElementById('builds').scrollIntoView()" style="width:auto; padding: 1.2rem 3rem;">EXPLORE SYSTEMS</button>
+    </header>
+
+    <!-- PRE-BUILT LINEUP: EXACTLY 5 SYSTEMS WITH PICTURES -->
+    <h2 class="section-title" id="builds">The Elite Five</h2>
+    <div class="grid-container">
+        <!-- 1. Gorr -->
+        <div class="build-card">
+            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800" alt="Gorr">
+            <div class="card-info">
+                <h3>Gorr v1.0</h3>
+                <p>Ryzen 5 3600 + RX 580 8GB</p>
+                <div class="price">PKR 108,000</div>
+                <button class="cta" onclick="quickAdd('Gorr v1.0', 108000)">ADD TO CART</button>
+            </div>
+        </div>
+        <!-- 2. Blaze -->
+        <div class="build-card">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=800" alt="Blaze">
+            <div class="card-info">
+                <h3>Blaze Series</h3>
+                <p>Ryzen 5 7600 + RTX 4060</p>
+                <div class="price">PKR 185,000</div>
+                <button class="cta" onclick="quickAdd('Blaze Series', 185000)">ADD TO CART</button>
+            </div>
+        </div>
+        <!-- 3. Arctic -->
+        <div class="build-card">
+            <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&q=80&w=800" alt="Arctic">
+            <div class="card-info">
+                <h3>Arctic White</h3>
+                <p>Intel i7 + RTX 4070 Ti</p>
+                <div class="price">PKR 320,000</div>
+                <button class="cta" onclick="quickAdd('Arctic White', 320000)">ADD TO CART</button>
+            </div>
+        </div>
+        <!-- 4. Magnetar -->
+        <div class="build-card">
+            <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&q=80&w=800" alt="Magnetar">
+            <div class="card-info">
+                <h3>Magnetar 3.0</h3>
+                <p>Ryzen 9800X3D + RTX 5080</p>
+                <div class="price">PKR 869,000</div>
+                <button class="cta" onclick="quickAdd('Magnetar 3.0', 869000)">ADD TO CART</button>
+            </div>
+        </div>
+        <!-- 5. Titan -->
+        <div class="build-card">
+            <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?auto=format&fit=crop&q=80&w=800" alt="Titan">
+            <div class="card-info">
+                <h3>Titan Ultimate</h3>
+                <p>Ultra 9 285K + Dual RTX 5090</p>
+                <div class="price">PKR 4,013,000</div>
+                <button class="cta" onclick="quickAdd('Titan Ultimate', 4013000)">ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM BUILDER -->
+    <div class="builder-box" id="builder">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Custom Component Selector</h2>
+        <div class="step" id="row-cpu">
+            <span>CPU</span>
+            <select id="cpu" onchange="updateSelection('row-cpu')">
+                <option value="0" data-name="None">Select CPU</option>
+                <option value="65000" data-name="Ryzen 7 7700X">Ryzen 7 7700X - 65k</option>
+                <option value="120000" data-name="i9-14900K">Intel i9-14900K - 120k</option>
+            </select>
+        </div>
+        <div class="step" id="row-gpu">
+            <span>GPU</span>
+            <select id="gpu" onchange="updateSelection('row-gpu')">
+                <option value="0" data-name="None">Select GPU</option>
+                <option value="95000" data-name="RTX 4060 Ti">RTX 4060 Ti - 95k</option>
+                <option value="185000" data-name="RTX 4070S">RTX 4070 Super - 185k</option>
+                <option value="680000" data-name="RTX 5090">RTX 5090 32GB - 680k</option>
+            </select>
+        </div>
+        <div class="step" id="row-ssd">
+            <span>Storage</span>
+            <select id="ssd" onchange="updateSelection('row-ssd')">
+                <option value="0" data-name="None">Select SSD</option>
+                <option value="15000" data-name="1TB NVMe">1TB Samsung NVMe - 15k</option>
+                <option value="28000" data-name="2TB NVMe">2TB Crucial NVMe - 28k</option>
+            </select>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <h3>Subtotal: PKR <span id="total">0</span></h3>
+            <button class="cta" onclick="addCustomBuild()" style="margin-top:1rem">ADD CUSTOM RIG TO CART</button>
+        </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section">
+        <h2 class="section-title">What Our Pilots Say</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"The cable management on my build was insane. Cleanest setup I've ever owned."</p>
+                <div style="margin-top:15px; font-weight:bold">- Hamza Siddiqui</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Delivery to Lahore was super fast and packaging was tank-proof."</p>
+                <div style="margin-top:15px; font-weight:bold">- Sarah Khan</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Built a custom workstation for 3D rendering. Best hardware in Pakistan."</p>
+                <div style="margin-top:15px; font-weight:bold">- Omer Sheikh</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-us" id="about">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800" alt="Workshop">
+        <div class="about-text">
+            <h2>The NexGen Philosophy</h2>
+            <p>Founded in 2020, we believe every gamer deserves a machine that is as beautiful as it is powerful. Every system undergoes a rigorous 24-hour stress test.</p>
+            <div class="social-links">
+                <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">YouTube</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI COMPONENTS -->
+    <div class="cart-drawer" id="cart">
+        <button class="btn-close" onclick="toggleCart()" style="font-size:1.5rem">✕</button>
+        <h2 style="margin-bottom: 2rem;">Your Arsenal</h2>
+        <div id="cart-list"></div>
+        <div style="position: absolute; bottom: 2rem; width: 85%;">
+            <h3>Total: PKR <span id="cart-total-price">0</span></h3>
+            <button class="cta" style="margin-top: 1.5rem;" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="checkout-container">
+            <button class="btn-close" onclick="closeCheckout()" style="font-size:1.2rem">✕</button>
+            <div id="checkout-step-form">
+                <h2 style="text-align: center; margin-bottom: 1.5rem;">Secure Checkout</h2>
+                <div id="order-items-summary" style="background: rgba(0,0,0,0.2); padding: 1.2rem; border-radius: 12px; margin-bottom: 1.5rem;"></div>
+                <form onsubmit="handlePlaceOrder(event)">
+                    <input type="text" placeholder="Full Name" style="margin-bottom: 1rem; padding: 14px; width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: white;" required>
+                    <input type="text" placeholder="Phone Number" style="margin-bottom: 1rem; padding: 14px; width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: white;" required>
+                    <input type="text" placeholder="Shipping Address" style="margin-bottom: 1.5rem; padding: 14px; width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; color: white;" required>
+                    <button type="submit" class="cta">PLACE ORDER (CASH ON DELIVERY)</button>
+                </form>
+            </div>
+            <div id="order-success" style="display:none; text-align:center">
+                <div class="check-icon" style="font-size:4rem; color:var(--primary)">✓</div>
+                <h2>Order Received!</h2>
+                <p>Our team will call you within 2 hours for verification.</p>
+                <button class="cta" onclick="location.reload()" style="margin-top:20px">BACK TO HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NexGen Gaming Pakistan. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cartItems = [];
+        function updateSelection(rowId) {
+            const row = document.getElementById(rowId);
+            const select = row.querySelector('select');
+            row.classList.toggle('active', select.value !== "0");
+            let total = 0;
+            document.querySelectorAll('#builder select').forEach(s => total += parseInt(s.value));
+            document.getElementById('total').innerText = total.toLocaleString();
+        }
+        function toggleCart() { document.getElementById('cart').classList.toggle('open'); }
+        function quickAdd(name, price) {
+            cartItems.push({ name, price });
+            updateCartUI();
+            toggleCart();
+        }
+        function addCustomBuild() {
+            const cpu = document.getElementById('cpu');
+            const gpu = document.getElementById('gpu');
+            const ssd = document.getElementById('ssd');
+            if(cpu.value == "0" || gpu.value == "0") return alert("Please select core components!");
+            let price = parseInt(cpu.value) + parseInt(gpu.value) + parseInt(ssd.value);
+            cartItems.push({ name: `Custom: ${cpu.options[cpu.selectedIndex].dataset.name}`, price: price });
+            updateCartUI();
+            toggleCart();
+        }
+        function updateCartUI() {
+            const list = document.getElementById('cart-list');
+            list.innerHTML = "";
+            let total = 0;
+            cartItems.forEach((item) => {
+                total += item.price;
+                list.innerHTML += `<div class="cart-item"><span>${item.name}</span><b>${item.price.toLocaleString()}</b></div>`;
+            });
+            document.getElementById('cart-count').innerText = cartItems.length;
+            document.getElementById('cart-total-price').innerText = total.toLocaleString();
+        }
+        function openCheckout() {
+            if(cartItems.length === 0) return alert("Your arsenal is empty!");
+            document.getElementById('cart').classList.remove('open');
+            document.getElementById('checkout-modal').style.display = 'flex';
+            document.getElementById('order-items-summary').innerHTML = cartItems.map(i => `<div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom: 5px;"><span>${i.name}</span><span>PKR ${i.price.toLocaleString()}</span></div>`).join('');
+        }
+        function closeCheckout() { document.getElementById('checkout-modal').style.display = 'none'; }
+        function handlePlaceOrder(e) {
+            e.preventDefault();
+            document.getElementById('checkout-step-form').style.display = 'none';
+            document.getElementById('order-success').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
